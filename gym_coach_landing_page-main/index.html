@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoseCoach AI — Real-time form correction</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- VIEWFINDER FRAME -->
+    <div class="vf-corner vf-tl" aria-hidden="true"></div>
+    <div class="vf-corner vf-tr" aria-hidden="true"></div>
+    <div class="vf-corner vf-bl" aria-hidden="true"></div>
+    <div class="vf-corner vf-br" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="nav" id="main-nav">
+      <div class="nav-logo">
+        <span class="rec-dot"></span>POSECOACH<span class="logo-ai">·AI</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#exercises" class="nav-link">Exercises</a>
+        <a href="#how" class="nav-link">How it tracks</a>
+        <a href="#demo" class="nav-link">Watch demo</a>
+      </div>
+      <a
+        href="https://posecoachai-hxc64aqdlkhjmcsjlltkcp.streamlit.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-cta"
+        >Launch app</a
+      >
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#exercises" class="mobile-link">Exercises</a>
+      <a href="#how" class="mobile-link">How it tracks</a>
+      <a href="#demo" class="mobile-link">Watch demo</a>
+      <a
+        href="https://posecoachai-hxc64aqdlkhjmcsjlltkcp.streamlit.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-link mobile-cta"
+        >Launch app</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-col-left">
+          <div class="hero-status reveal-fade">
+            <span class="rec-dot"></span>
+            <span class="mono">TRACKING_ACTIVE · 33 LANDMARKS · 30FPS</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="reveal-fade" style="--delay:0.1s">YOUR FORM,</span>
+            <span class="hero-accent reveal-fade" style="--delay:0.2s">FRAME BY FRAME</span>
+          </h1>
+
+          <p class="hero-sub reveal-fade" style="--delay:0.3s">
+            Point your camera at a squat, a deadlift, a press. PoseCoach AI maps every joint,
+            catches the rep that's about to go wrong, and tells you what to fix &mdash;
+            before you finish it.
+          </p>
+
+          <div class="hero-cta-row reveal-fade" style="--delay:0.4s">
+            <a
+              href="https://posecoachai-hxc64aqdlkhjmcsjlltkcp.streamlit.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              id="cta-button"
+            >
+              <span class="rec-dot rec-dot--dark"></span>
+              <span>Start tracking</span>
+            </a>
+            <a href="#how" class="btn-ghost">
+              <span>How it works</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- SKELETON GRAPHIC -->
+        <div class="hero-col-right">
+          <div class="skeleton-stage reveal-fade" style="--delay:0.5s" aria-hidden="true">
+            <svg viewBox="0 0 360 420" class="skeleton-svg">
+              <line x1="180" y1="70" x2="180" y2="180" class="bone" />
+              <line x1="180" y1="100" x2="110" y2="140" class="bone" />
+              <line x1="110" y1="140" x2="95" y2="210" class="bone" />
+              <line x1="180" y1="100" x2="250" y2="140" class="bone" />
+              <line x1="250" y1="140" x2="265" y2="210" class="bone" />
+              <line x1="180" y1="180" x2="135" y2="260" class="bone" />
+              <line x1="135" y1="260" x2="140" y2="350" class="bone" />
+              <line x1="180" y1="180" x2="225" y2="260" class="bone" />
+              <line x1="225" y1="260" x2="220" y2="350" class="bone" />
+              <circle cx="180" cy="45" r="26" class="joint joint--head" />
+              <circle cx="180" cy="100" r="6" class="joint" />
+              <circle cx="110" cy="140" r="6" class="joint" />
+              <circle cx="95" cy="210" r="6" class="joint joint--accent" />
+              <circle cx="250" cy="140" r="6" class="joint" />
+              <circle cx="265" cy="210" r="6" class="joint joint--accent" />
+              <circle cx="180" cy="180" r="6" class="joint" />
+              <circle cx="135" cy="260" r="6" class="joint" />
+              <circle cx="140" cy="350" r="6" class="joint joint--accent" />
+              <circle cx="225" cy="260" r="6" class="joint" />
+              <circle cx="220" cy="350" r="6" class="joint joint--accent" />
+            </svg>
+            <div class="rep-counter mono">
+              <span class="rep-counter__label">REPS</span>
+              <span class="rep-counter__num" id="rep-num">07</span>
+            </div>
+            <div class="angle-tag mono angle-tag--knee">L_KNEE&nbsp;172&deg;</div>
+            <div class="angle-tag mono angle-tag--hip">HIP&nbsp;94&deg;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stats-grid">
+        <div class="stat-item reveal-fade" style="--delay:0.05s">
+          <span class="stat-num mono">33</span>
+          <span class="stat-label">landmarks tracked per frame</span>
+        </div>
+        <div class="stat-item reveal-fade" style="--delay:0.1s">
+          <span class="stat-num mono">30</span>
+          <span class="stat-label">frames analyzed per second</span>
+        </div>
+        <div class="stat-item reveal-fade" style="--delay:0.15s">
+          <span class="stat-num mono">6</span>
+          <span class="stat-label">exercises with form checks</span>
+        </div>
+        <div class="stat-item reveal-fade" style="--delay:0.2s">
+          <span class="stat-num mono">0ms</span>
+          <span class="stat-label">delay &mdash; corrections spoken live</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOS / TRUST STRIP -->
+    <section class="strip">
+      <div class="strip-track mono">
+        <span>SQUATS</span><span class="strip-sep">&middot;</span>
+        <span>DEADLIFTS</span><span class="strip-sep">&middot;</span>
+        <span>OVERHEAD PRESS</span><span class="strip-sep">&middot;</span>
+        <span>LUNGES</span><span class="strip-sep">&middot;</span>
+        <span>BICEP CURLS</span><span class="strip-sep">&middot;</span>
+        <span>PLANKS</span><span class="strip-sep">&middot;</span>
+      </div>
+    </section>
+
+    <!-- EXERCISES / FEATURES -->
+    <section class="exercises" id="exercises">
+      <div class="section-head">
+        <span class="mono eyebrow">[ 01 / TRACKED_POINTS ]</span>
+        <h2 class="section-title">What it watches</h2>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="ex-card reveal-fade" style="--delay:0.05s">
+          <span class="mono ex-tag">L_SHOULDER &middot; R_SHOULDER</span>
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Squat form analysis" loading="lazy" />
+          <h3>Squat depth &amp; knee tracking</h3>
+          <p>Catches knee cave, shallow depth, and forward lean as they happen &mdash; not after the set.</p>
+        </article>
+
+        <article class="ex-card reveal-fade" style="--delay:0.1s">
+          <span class="mono ex-tag">HIP &middot; SPINE</span>
+          <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80" alt="Deadlift posture feedback" loading="lazy" />
+          <h3>Deadlift spine alignment</h3>
+          <p>Flags rounding through the lower back before it becomes a habit, rep after rep.</p>
+        </article>
+
+        <article class="ex-card reveal-fade" style="--delay:0.15s">
+          <span class="mono ex-tag">ELBOW &middot; WRIST</span>
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80" alt="Overhead press alignment" loading="lazy" />
+          <h3>Overhead press path</h3>
+          <p>Checks the bar stays stacked over your wrist and elbow through full lockout.</p>
+        </article>
+
+        <article class="ex-card reveal-fade" style="--delay:0.2s">
+          <span class="mono ex-tag">REP_COUNTER</span>
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80" alt="Rep counter" loading="lazy" />
+          <h3>Automatic rep counting</h3>
+          <p>Every full range-of-motion rep counted on its own &mdash; no tapping a screen mid-set.</p>
+        </article>
+
+        <article class="ex-card reveal-fade" style="--delay:0.25s">
+          <span class="mono ex-tag">33_LANDMARKS</span>
+          <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600&q=80" alt="Pose detection" loading="lazy" />
+          <h3>Full-body pose mapping</h3>
+          <p>33 tracked points, 30 times a second, running live from your own camera feed.</p>
+        </article>
+
+        <article class="ex-card reveal-fade" style="--delay:0.3s">
+          <span class="mono ex-tag">VOICE_OUT</span>
+          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" alt="Audio feedback" loading="lazy" />
+          <h3>Spoken corrections</h3>
+          <p>Hears what's off and says it out loud, so you fix it mid-rep without checking a screen.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+      <div class="section-head">
+        <span class="mono eyebrow">[ 02 / PIPELINE ]</span>
+        <h2 class="section-title">How it tracks a rep</h2>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-step reveal-fade" style="--delay:0.05s">
+          <span class="how-step__num mono">00</span>
+          <h3>Camera on</h3>
+          <p>Allow your browser camera. No app to install, no sensors to strap on.</p>
+        </div>
+        <div class="how-step reveal-fade" style="--delay:0.1s">
+          <span class="how-step__num mono">01</span>
+          <h3>Pose mapped live</h3>
+          <p>33 joints located every frame and turned into angles &mdash; knee, hip, elbow, spine.</p>
+        </div>
+        <div class="how-step reveal-fade" style="--delay:0.15s">
+          <span class="how-step__num mono">02</span>
+          <h3>Form checked against the rep</h3>
+          <p>Each angle is compared to the exercise's safe range while you're still mid-movement.</p>
+        </div>
+        <div class="how-step reveal-fade" style="--delay:0.2s">
+          <span class="how-step__num mono">03</span>
+          <h3>Correction spoken</h3>
+          <p>Off-range form triggers a short spoken cue &mdash; "knees out," "chest up" &mdash; instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="demo" id="demo">
+      <div class="section-head">
+        <span class="mono eyebrow">[ 03 / DEMO ]</span>
+        <h2 class="section-title">See it run a set</h2>
+      </div>
+      <a
+        href="https://www.youtube.com/results?search_query=gym+form+tutorial"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="video-thumb-link"
+        aria-label="Open gym tutorial video"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1200&q=80"
+          alt="Gym training demo"
+          class="video-thumb-img"
+        />
+        <span class="play-btn" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 16 16" fill="none">
+            <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" />
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <h2 class="final-cta__title">Stop guessing your form.</h2>
+      <p class="final-cta__sub">Free to use. Runs in your browser. Camera required.</p>
+      <a
+        href="https://posecoachai-hxc64aqdlkhjmcsjlltkcp.streamlit.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary btn-primary--lg"
+      >
+        <span class="rec-dot rec-dot--dark"></span>
+        <span>Launch PoseCoach AI</span>
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="footer-top">
+        <div class="nav-logo">
+          <span class="rec-dot"></span>POSECOACH<span class="logo-ai">·AI</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/ujjawal-kumar-7b9878280" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Ujjawal9696" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/_ujjawal_12_?utm_source=qr&igsh=MTA5cHc2aWFjN3drZg==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom mono">
+        <span>&copy; 2026 POSECOACH AI</span>
+        <span>BUILT WITH MEDIAPIPE + STREAMLIT</span>
+      </div>
+    </footer>
+
+    <script>
+      // mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+      });
+      document.querySelectorAll(".mobile-link").forEach((l) =>
+        l.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+        })
+      );
+
+      // nav shrink on scroll
+      const nav = document.getElementById("main-nav");
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // reveal on scroll
+      const revealEls = document.querySelectorAll(".reveal-fade");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // rep counter tick
+      const repNum = document.getElementById("rep-num");
+      let rep = 7;
+      setInterval(() => {
+        rep = rep >= 12 ? 1 : rep + 1;
+        repNum.textContent = String(rep).padStart(2, "0");
+      }, 1800);
+    </script>
+  </body>
+</html>
